@@ -1,0 +1,319 @@
+/* Stateside Numbers: a printed-yearbook look for a web almanac.
+   Parchment paper, ink-navy text, a deep red rule under the masthead,
+   serif display type for headings and a plain sans for tables. The
+   palette is three inks only: navy, brick and ochre, plus the green
+   used for the people and health charts. */
+
+:root {
+  --paper: #faf6ec;
+  --paper-deep: #f2ead6;
+  --ink: #1c2733;
+  --ink-soft: #4a5866;
+  --navy: #1d4e7e;
+  --brick: #8a3324;
+  --ochre: #c08a2d;
+  --green: #476b3f;
+  --rule: #d8cdb2;
+  --card: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, .brand-name, .stat-value {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Masthead ------------------------------------------------------- */
+
+.site-header {
+  background: var(--card);
+  border-bottom: 3px double var(--brick);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 20px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--brick);
+}
+
+.brand-name {
+  display: block;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--ink-soft);
+}
+
+.main-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 7px 13px;
+  border-radius: 3px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nav-link:hover { background: var(--paper-deep); }
+
+.nav-link.is-active {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* Layout ---------------------------------------------------------- */
+
+.view {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 20px 10px;
+}
+
+.hero, .page-head { max-width: 780px; }
+
+.hero-kicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  color: var(--brick);
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 38px;
+  line-height: 1.16;
+  font-weight: 700;
+}
+
+.hero-text {
+  margin: 0;
+  font-size: 17.5px;
+  color: var(--ink-soft);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 22px 24px 18px;
+  margin: 26px 0;
+}
+
+.section-head h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.section-head p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  max-width: 760px;
+}
+
+.source-line {
+  margin: 12px 0 2px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Headline cards --------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 26px 0 4px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: 4px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--ink-soft);
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stat-value-small { font-size: 22px; }
+
+.stat-delta { font-size: 13.5px; color: var(--green); }
+
+.stat-source {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Charts ------------------------------------------------------------ */
+
+.chart { width: 100%; height: auto; display: block; }
+
+.grid-line { stroke: var(--rule); stroke-width: 1; }
+
+.axis-label { font-size: 12.5px; fill: var(--ink-soft); }
+
+.value-label { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+
+.legend-label { font-size: 13px; fill: var(--ink); }
+
+/* Bar rows ------------------------------------------------------------ */
+
+.bar-rows { display: flex; flex-direction: column; gap: 9px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 240px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-name { font-size: 14.5px; }
+
+.bar-track {
+  background: var(--paper-deep);
+  border-radius: 3px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.bar-fill { display: block; height: 100%; border-radius: 3px; }
+
+.bar-value { font-weight: 700; font-size: 14.5px; text-align: right; }
+
+/* Tables -------------------------------------------------------------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 4px;
+  font-size: 15px;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 10px 6px 0;
+}
+
+.data-table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 10px 7px 0;
+}
+
+.data-table td:last-child, .data-table th:last-child { padding-right: 0; }
+
+.price-cell { font-weight: 700; white-space: nowrap; }
+
+/* Fact list ------------------------------------------------------------- */
+
+.fact-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 36px;
+  margin: 0;
+}
+
+.fact-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+}
+
+.fact-list dt { font-weight: 700; }
+
+.fact-list dd { margin: 0; text-align: right; color: var(--ink-soft); }
+
+/* Footer ------------------------------------------------------------------ */
+
+.site-footer {
+  max-width: 1080px;
+  margin: 8px auto 0;
+  padding: 18px 20px 30px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+/* Phone layout -------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  h1 { font-size: 29px; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .bar-row { grid-template-columns: 128px 1fr 54px; gap: 8px; }
+  .bar-name { font-size: 13px; }
+  .fact-list { grid-template-columns: 1fr; }
+  .header-inner { padding: 14px 16px 10px; }
+  .main-nav { margin-left: 0; }
+  .view { padding: 20px 14px 6px; }
+  .panel { padding: 18px 16px 14px; }
+  .data-table { font-size: 13.5px; }
+}
